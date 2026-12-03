@@ -37,11 +37,6 @@
   function openHash(){const h=location.hash;if(!/^#step-\d+$/.test(h))return;const target=document.getElementById(h.slice(1));if(target)setStep(target,true);}
   document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#step-"]');if(!link)return;const target=document.getElementById(link.hash.slice(1));if(target)setStep(target,true);});
   window.addEventListener('hashchange',openHash);openHash();
-  // Preserve carousel keyboard focus when the existing renderer replaces its dot buttons.
-  const dots=document.querySelector('#dots');
-  if(dots)dots.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const all=[...dots.querySelectorAll('button')],i=all.indexOf(document.activeElement);if(i<0)return;const n=(i+(e.key==='ArrowRight'?1:all.length-1))%all.length;all[n].click();dots.querySelectorAll('button')[n]?.focus();});
-  const slides=document.querySelector('#slides');let start=null;
-  if(slides){slides.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY};else start=null;},{passive:true});slides.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)document.querySelector(dx<0?'#next':'#prev')?.click();},{passive:true});slides.addEventListener('touchcancel',()=>{start=null;},{passive:true});}
   // Reveal only elements below the first viewport; content stays readable if JS or IO fails.
   let observer=null;
   const elements=[...document.querySelectorAll('.hero h1,.hero p,.hero .button,.hero-art,.partner-strip,.section-title,.feature-card,.cta,.usecases,.step,.principle,.carousel,.contact,.footer')];

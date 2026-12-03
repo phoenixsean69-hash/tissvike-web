@@ -1,9 +1,6 @@
 'use strict';
 // Menu and accordion handlers live in motion.js.
-const updates=[['Native safety engine','Android SOS actions and experimental lock-screen monitoring are implemented in the development codebase. Physical-device testing remains necessary.','Development build'],['NetCore foundation','The latest update adds persistent incident metadata and network diagnostics. Automatic retransmission and full transport failover are not yet complete.','In testing'],['Voice & accessibility','Audible prompts and generic SMS feedback are part of the development build. Fully hands-free activation is still planned.','In development'],['Public release','There is no confirmed public APK download or release date. The website is informational while testing continues.','Not yet released']];
-let active=0;const slides=document.querySelector('#slides'),dots=document.querySelector('#dots');
-function render(){slides.replaceChildren();dots.replaceChildren();for(let i=0;i<2;i++){const u=updates[(active+i)%updates.length],a=document.createElement('article');a.className='slide';const b=document.createElement('p');b.className='bubble';b.textContent=u[1];const h=document.createElement('h3');h.textContent=u[0];const s=document.createElement('small');s.textContent=u[2];a.append(b,h,s);slides.append(a);}updates.forEach((_,i)=>{const b=document.createElement('button');b.textContent='✦';b.setAttribute('aria-label',`Update ${i+1}`);b.setAttribute('aria-pressed',String(i===active));b.classList.toggle('active',i===active);b.onclick=()=>{const focused=document.activeElement===b;active=i;render();if(focused)dots.children[i]?.focus();};dots.append(b);});}
-document.querySelector('#prev').onclick=()=>{active=(active+updates.length-1)%updates.length;render();};document.querySelector('#next').onclick=()=>{active=(active+1)%updates.length;render();};render();
+
 
 
 /* tisvike-testimonials:start */
@@ -85,3 +82,13 @@ document.querySelector('#prev').onclick=()=>{active=(active+updates.length-1)%up
   status.textContent='Choose how you would like to send your message.';
 })();
 /* tisvike-contact-repair-v2:end */
+
+/* tisvike-download-placeholder-v1 */
+;(() => {
+  const button=document.getElementById('download-tisvike');
+  if(!button)return;
+  function onDownload() {
+    // TODO: connect the approved Android installer URL.
+  }
+  button.addEventListener('click',onDownload);
+})();
