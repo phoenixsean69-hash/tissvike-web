@@ -1,0 +1,39 @@
+/* TISVIKE motion & responsive enhancement; loaded after styles.css. */
+:root{--motion-fast:180ms;--motion-medium:340ms;--motion-ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-padding-top:20px}
+.hero-copy,.hero-art,.feature-card,.feature-card .text-col,.cta>div,.case,.principle,.principle header>div,.footer-body>div,.contact form,.slide,.step summary>span:nth-child(2){min-width:0}
+.feature-card h3 span,.section-title h2,.footer a,.step summary>span:nth-child(2){overflow-wrap:anywhere}
+.button,.learn,.learn .arrow,.feature-card,.feature-art,.principle,.principle .symbol,.case a,.links>a,.footer-links a,.slider-controls button,.menu,.step .toggle,.field input,.field textarea{transition:transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease),background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,filter var(--motion-fast) ease}
+.button{touch-action:manipulation}.button:active,.slider-controls button:active,.menu:active{transform:translateY(2px) scale(.98)}
+.learn:active .arrow,.step summary:active .toggle{transform:scale(.93)}
+.button:focus-visible,.learn:focus-visible,.step summary:focus-visible,.slider-controls button:focus-visible{outline-offset:5px}
+.field input:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px #ff8b2233}
+@media(hover:hover) and (pointer:fine){
+ .button:hover{transform:translateY(-3px);box-shadow:0 5px 0 var(--orange);filter:none}.button.outline:hover{background:var(--navy);color:#fff}.footer-panel .button:hover{box-shadow:0 5px 0 #fff}
+ .feature-card:hover,.principle:hover{transform:translateY(-4px);box-shadow:0 9px 0 var(--navy)}
+ .feature-card:hover .feature-art{transform:translateY(-4px)}.learn:hover .arrow{transform:rotate(12deg) translate(2px,-2px)}
+ .case a:hover,.links>a:not(.button):hover,.footer-links a:hover{color:#a94700;text-decoration:underline;text-underline-offset:5px}.case a:hover,.footer-links a:hover{color:var(--orange)}
+ .principle:hover .symbol{transform:rotate(-6deg)}.slider-controls button:hover{color:var(--orange);transform:translateY(-2px)}.step summary:hover .toggle{transform:scale(1.06)}
+}
+/* Individual reveals animate the element, not the entire section (no blank tall sections). */
+.motion-ready [data-reveal]{opacity:0;translate:0 18px;transition:opacity 520ms var(--motion-ease),translate 520ms var(--motion-ease),transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease);transition-delay:var(--reveal-delay,0ms),var(--reveal-delay,0ms),0ms,0ms}
+.motion-ready [data-reveal].is-visible,.motion-ready [data-reveal]:focus-within{opacity:1;translate:0 0}
+@keyframes tis-slide-in{from{opacity:.2;translate:12px 0}to{opacity:1;translate:0 0}}
+.motion-ready .slide{animation:tis-slide-in 300ms var(--motion-ease) both}.motion-ready .slide:nth-child(2){animation-delay:45ms}
+details.step{transition:background-color var(--motion-medium) ease,box-shadow var(--motion-fast) ease;scroll-margin-top:24px}.step .toggle{transition:transform var(--motion-medium) var(--motion-ease),background-color var(--motion-fast) ease}.step[open] .toggle{transform:rotate(180deg)}.step-panel{overflow:hidden;display:flow-root}.step-panel p{margin-bottom:0}
+.slider-controls button,.dots button,.menu{min-width:44px;min-height:44px}.slider-controls .dots{gap:2px}.slider-controls{gap:12px}.slider-controls button{padding:4px 9px}
+/* Fluid intermediate widths: preserve the existing desktop grid and mobile order. */
+@media(min-width:801px) and (max-width:1180px){.wrap{width:calc(100% - 64px)}.nav{gap:18px;padding:38px 0 48px}.links{gap:clamp(12px,1.5vw,22px);font-size:16px}.brand{font-size:30px}.links .button{font-size:16px;padding:13px 18px;min-height:52px}.hero h1{font-size:clamp(42px,4.5vw,56px)}.features{gap:30px}.feature-card{padding:28px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.feature-card h3{font-size:clamp(23px,2.35vw,29px)}.section-title{gap:25px}.principles{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-body{gap:28px}.footer-panel{flex-wrap:wrap}.contact{grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}}
+@media(min-width:801px) and (max-width:1000px){.nav{flex-wrap:wrap;justify-content:center}.links{justify-content:center;flex-wrap:wrap}.section{margin-top:100px}.usecases{gap:20px;padding:36px}.case+.case{padding-left:20px}.carousel{padding:42px 32px}.bubble{padding:28px}}
+@media(max-width:800px){
+ .nav .links{display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity 200ms ease,transform 240ms var(--motion-ease),visibility 240ms;gap:9px;box-shadow:0 5px 0 var(--navy)}
+ .nav .links.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}.nav .links>a:not(.button){padding:10px 6px;min-height:44px}.menu{transition:transform 200ms ease}.menu[aria-expanded=true]{transform:rotate(90deg)}
+ .hero h1{font-size:clamp(35px,7.8vw,43px)}.partner-strip{flex-wrap:wrap;gap:18px}.partner{max-width:100%}.section-title{gap:16px}.section-title h2{font-size:clamp(28px,6vw,36px)}
+ .feature-card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}.feature-card h3{font-size:clamp(22px,4.6vw,26px)}.feature-card .learn{min-height:44px}.contact form,.field{min-width:0}.choices{flex-wrap:wrap}.slider-controls{gap:8px}.slider-controls .dots{gap:0}.slider-controls button{padding:3px 6px}.slide small{display:block}.footer-links a{padding:8px 0}
+}
+@media(max-width:400px){.wrap{width:calc(100% - 28px)}.nav{padding:22px 0 32px}.brand{font-size:27px}.hero h1{font-size:35px}.button{font-size:17px;padding:15px 18px;min-height:56px}.section{margin-top:68px}.feature-card{padding:22px;min-height:220px;border-radius:30px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.feature-card h3{font-size:22px}.learn{gap:8px;font-size:15px}.learn .arrow{width:36px;height:36px;font-size:25px}.cta{padding:25px;border-radius:30px}.cta h3{font-size:26px}.step summary{font-size:18px;gap:10px}.step .num{font-size:32px}.step .toggle{width:36px;height:36px}.step.step{padding:22px 17px}.carousel{padding:25px 18px}.slider-controls{gap:2px}.slider-controls button{padding:0;min-width:44px}.dots button{min-width:44px}.contact{padding:26px 19px}.field input,.field textarea{padding:13px 14px}.footer{width:100%}.principle{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}.motion-ready [data-reveal]{opacity:1!important;translate:none!important}}
+@keyframes tis-hero-in{from{opacity:.45;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){.motion-ready .hero [data-reveal].is-visible{animation:tis-hero-in 480ms var(--motion-ease) both;animation-delay:var(--reveal-delay,0ms)}}
+
+@media(max-width:350px){.carousel{padding-inline:12px}.slider-controls{gap:1px}}
