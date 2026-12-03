@@ -33,3 +33,5 @@ package-lock.json
 node_modules/
 .env
 .env.*
+
+.tisvike-*-backup-*/
