@@ -87,8 +87,10 @@
 ;(() => {
   const button=document.getElementById('download-tisvike');
   if(!button)return;
-  function onDownload() {
-    // TODO: connect the approved Android installer URL.
-  }
+  
+function onDownload() {
+    window.location.assign("https://github.com/phoenixsean69-hash/tissvike-web/releases/download/v3.4.0/application-53029e0a-cf9e-4136-9f92-fc562446748b.apk");
+}
+
   button.addEventListener('click',onDownload);
 })();
