@@ -89,7 +89,7 @@
   if(!button)return;
   
 function onDownload() {
-    window.location.assign("https://github.com/phoenixsean69-hash/tissvike-web/releases/download/v3.4.0/application-f6f96bd0-7984-4061-b1fb-ef6a68cdc948.apk");
+    window.location.assign("https://github.com/phoenixsean69-hash/tissvike-web/releases/download/v3.4.0/application-bb662681-cd7b-4f89-95e2-39ec48641aa3.apk");
 }
 
   button.addEventListener('click',onDownload);
